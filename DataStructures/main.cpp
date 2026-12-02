@@ -1,5 +1,6 @@
 #include <iostream>      // I/O streams (used for printing and reading to console)
 #include <algorithm>     // algorithms library that can be used on the ADTs
+#include <cctype>        // character classification functions library
 
 #include <string>        // String
 #include <vector>        // vector
@@ -102,6 +103,15 @@ int main()
   s.clear();
   std::cout << "s.clear(): " << s << "\n";
 
+  //! Character classification functions (uses: include <cctype>)
+  std::cout << "isdigit('1'): " << isdigit('1') << "\n"; // checks if it’s a digit (0–9)
+  std::cout << "isalpha('a'): " << isalpha('a') << "\n"; // checks if it’s a letter (a–z, A–Z)
+  std::cout << "isalnum('g'): " << isalnum('g') << "\n"; // checks if it’s a letter OR number
+  std::cout << "isspace(''): " << isspace(' ') << "\n"; // checks for whitespace (space, tab, newline)
+  std::cout << "islower('x'): " << islower('x') << "\n"; // lowercase letter
+  std::cout << "isupper('P'): " << isupper('P') << "\n"; // uppercase letter
+  std::cout << "ispunct('?'): " << ispunct('?') << "\n"; // punctuation (! , . ? etc.)
+
 
   /**
   * Arrays
@@ -190,8 +200,6 @@ int main()
     }
     std::cout << " row " << i << "\n";
   }
-
-
 
 
   /**
@@ -492,7 +500,7 @@ int main()
   // Normal insertion utilizes a copy constructor where the key value pair is copied from the parameters.
   // An emplace function carries the passed in key value pair in the parameter to a constructor which creates the objects.
   // Same case as insert it will not override a key value pair if it already exists in the map
-  unordered_names.emplace(3, "Larry"); // E
+  unordered_names.emplace(3, "Fred"); // E
 
   //! Insertion by passing a pair
   std::pair<int, std::string> unordered_name4 = {2, "Jane"};
@@ -638,7 +646,6 @@ int main()
   names.clear();
   std::cout << "empty() after names.clear(): " << names.empty() << "\n";
 
-
   /**
   * Unordered Sets
   * Explanation: A set dictionary works like a map except there is only one unique key element. Each key is saved once in the set so no duplicate are allowed.
@@ -648,6 +655,7 @@ int main()
   std::cout << "\nUnordered Sets\n";
 
   std::unordered_set<std::string> unordered_string_set;
+
   // Inserting elements
   unordered_string_set.insert("Bob");
   unordered_string_set.insert("Joe");
@@ -670,7 +678,11 @@ int main()
   }
   std::cout << "\n";
 
+  // Using erase()
+  // Remove element from the set
   unordered_string_set.erase(unordered_string_set.find("Karl"));
+  // unordered_string_set.erase(*unordered_string_set.find("Karl")); // Can pass in the value
+  // unordered_string_set.erase(unordered_string_set.find("Karl"), unordered_string_set.find("Joe")); // can pass in a range of element to earse given begin and end iterators
   std::cout << "string_set after string_set.erase(string_set.find(Karl)): ";
   for(auto& elements : unordered_string_set)
   {
@@ -739,7 +751,10 @@ int main()
   std::cout << "\n";
 
   // removing elements
+  // Can also remove a range of element given the begin and end iterators
   string_set.erase(string_set.find("Karl"));
+  // unordered_string_set.erase(*unordered_string_set.find("Karl")); // Can pass in the value
+  // unordered_string_set.erase(unordered_string_set.find("Karl"), unordered_string_set.find("Joe")); // can pass in a range of element to earse given begin and end iterators
   std::cout << "string_set after string_set.erase(string_set.find(Karl)): ";
   for(auto& elements : string_set)
   {
