@@ -4,12 +4,33 @@
 #include <list>
 #include <iterator>
 
+
+// Template
+// void twoPointersTemplate(std::vector<int> nums)
+// {
+//     int l = 0;
+//     int r = nums.size() - 1;
+//
+//     while (l < r)
+//     {
+//         if/while (condition)
+//         {
+//             r++;
+//         }
+//         else/while
+//         {
+//             l++
+//         }
+//     }
+// }
+
+
 // Example of converging pointers based on context
 // Time Complexity: O(n)
 // Space Complexity: O(1)
 std::vector<int> twoSum_sorted(std::vector<int> nums, const int& target)
 {
-    int i = 0; // first ptr starts in the beggining
+    int i = 0; // first ptr starts in the beginning
     int j = nums.size() - 1; // second ptr starts at the end
     while(i < j)
     {

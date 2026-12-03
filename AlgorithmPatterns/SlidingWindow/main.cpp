@@ -1,6 +1,27 @@
 #include <iostream>
 #include <vector>
 
+// Sliding Window Template
+void slidingWindowTemplate(std::vector<int> nums)
+{
+    int l = 0;
+    for (int r = 0; r < nums.size(); r++)
+    {
+        // expand window
+        while/if (invalid)
+        {
+            l++;
+        }
+
+        // Update result
+    }
+
+    // Number between l and r: total = (r - l + 1)
+}
+
+
+
+
 // first way solution | Brute Force
 // Time Complexity: O(n^2)
 // Space Complexity: O(1)
@@ -103,6 +124,11 @@ int main()
     int largest_value_SW = most_expensive_books_SW(book_prices, k);
     std::cout << "largest_value_BF: " << largest_value_BF << "\n";
     std::cout << "largest_value_SW: " << largest_value_SW << "\n";
+
+
+    //? Fixed Size Window: The window always contains exactly k elements.
+
+    //? Variable Size Window: The window grows and shrinks depending on whether a condition is satified.
 
     return 0;
 }
